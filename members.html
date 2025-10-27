@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edo State House of Assembly - Members</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #0e6b3e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .site-title {
+            color: #0e6b3e;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin: 30px 0 40px;
+            font-size: 32px;
+        }
+ .profile-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+ .profile-name {
+            color: #006633;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .profile-title {
+            color: #666;
+            font-size: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .profile-card {
+                padding: 20px;
+            }
+            
+            .profile-name {
+                font-size: 22px;
+            }
+            
+            .profile-title {
+                font-size: 18px;
+            }
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .member-image {
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .member-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .member-title {
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .member-name {
+            color: #0e6b3e;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .member-position {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .member-constituency {
+            color: #888;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .doc-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #5a6c7d;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-top: 10px;
+        }
+
+        footer {
+            background-color: #0e6b3e;
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 14px;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        @media (max-width: 768px) {
+            .members-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin: 20px 0 30px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon"><img src="image/logo.png" style="width: 50px;"></div>
+            <span class="site-title">memebers</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Edo State House of Assembly Members</h1>
+        
+       <div class="container">
+        <div class="profile-card">
+            <img src="image/speaker..png" alt="speaker" class="profile-image">
+            <div class="profile-name">HON. Blessing Agbebaku</div>
+            <div class="profile-title">speaker</div>
+        </div>
+
+        <div class="profile-card">
+            <img src="image/deputy speaker...png" alt="Deputy speaker" class="profile-image">
+            <div class="profile-name">HON. Atu,Osamwonyi Evbaguehita</div>
+            <div class="profile-title">Deputy speaker</div>
+        </div>
+    </div>
+
+
+            <!-- Member 3 -->
+            <div class="profile-card">
+            <img src="image/majority leader.png" alt="majority leader" class="profile-image">
+            <div class="profile-name">HON. Jonathan Ibhamanu</div>
+            <div class="profile-title">majority leader</div>
+        </div>
+    </div>
+
+            <!-- Member 4 -->
+             <div class="profile-card">
+            <img src="image/majority leader....png" alt="minority leader" class="profile-image">
+            <div class="profile-name">HON.Aiguobar­ueghian, Charity Iguodala </div>
+            <div class="profile-title">minority leader</div>
+        </div>
+    </div>
+            </div>
+
+            <!-- Member 5 -->
+             <div class="container">
+        <div class="profile-card">
+            <img src="image/cheif whip.png" alt="Chief Whip" class="profile-image">
+            <div class="profile-name">HON. Lecky Idemudia Hussein Mustapha</div>
+            <div class="profile-title">Chief Whip</div>
+        </div>
+
+        <div class="profile-card">
+            <img src="image/deputy majorty leader.png" alt="Deputy Majority Leader" class="profile-image">
+            <div class="profile-name">HON. Addeh, Patrick emankhu isibor</div>
+            <div class="profile-title">Deputy Majority Leader</div>
+        </div>
+    </div>
+
+            </div>
+
+            <!-- Member 7 -->
+           <div class="container">
+        <div class="profile-card">
+            <img src="image/deputy cheif whip.png" alt=" Deputy Whip" class="profile-image">
+            <div class="profile-name">Edosa Richard Osaro</div>
+            <div class="profile-title">Deputy Chief Whip</div>
+        </div>
+
+            <!-- Member 8 -->
+            <div class="container">
+        <div class="profile-card">
+            <img src="image/minority whip.png" alt="minority Whip" class="profile-image">
+            <div class="profile-name">HON. Lecky Idemudia Hussein Mustapha</div>
+            <div class="profile-title">minority Whip</div>
+        </div>
+
+        <div class="profile-card">
+            <img src="image/hon ahmed oshomah.png" alt="Deputy Majority Leader" class="profile-image">
+            <div class="profile-name">HON. Ahmed oshomah</div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>
+
+
+            <!-- Member 10 -->
+           <div class="profile-card">
+            <img src="image/hon sunday co-opted.png" alt="Co-opted" class="profile-image">
+            <div class="profile-name">HON. Aghedo sunday</div>
+            <div class="profile-title">co-opted</div>
+        </div>
+
+        <div class="profile-card">
+            <img src="image/hon yenki.png" alt="member" class="profile-image">
+            <div class="profile-name">HON.Idaiye, yekni oisayemoje </div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>
+
+            <!-- Member 12 -->
+           <div class="profile-card">
+            <img src="image/hon iyamu.png" alt="member" class="profile-image">
+            <div class="profile-name">HON. iyamu, Aitenguoba Bright</div>
+            <div class="profile-title">member</div>
+        </div>
+
+        <div class="profile-card">
+            <img src="image/hon eric okaka.png" alt="member" class="profile-image">
+            <div class="profile-name">HON.Okaka,Eric Alison </div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>
+
+            <!-- Member 14 -->
+    <div class="profile-card">
+            <img src="image/hon osawaru natasha.png" alt="member" class="profile-image">
+            <div class="profile-name">HON. Osawaru, Natasha Irobosa</div>
+            <div class="profile-title">member</div>
+        </div>
+
+        <div class="profile-card">
+            <img src="image/hon uyi omosigho.png" alt="member" class="profile-image">
+            <div class="profile-name">HON.uyi omosigho </div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>
+
+            <!-- Member 16 -->
+                   <div class="profile-card">
+            <img src="image/hon ubadi kingsley.png" alt="member" class="profile-image">
+            <div class="profile-name">HON. Ugabi, kingsley oghenakhogie </div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>        <div class="profile-card">
+            <img src="image/hon ojeme okogbe.png" alt="member" class="profile-image">
+            <div class="profile-name">HON.Ojeme Okogbe </div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>
+
+            <!-- Member 18 -->
+                    <div class="profile-card">
+            <img src="image/hon Odsolor Uzamere (PDP) – Ovia North-East.png" alt="member" class="profile-image">
+            <div class="profile-name">HON.Odsolor Uzamere </div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>
+
+            <!-- Member 19 -->
+                <div class="profile-card">
+            <img src="image/hon.png" alt="member" class="profile-image">
+            <div class="profile-name">HON.Sunday Fada Eigbiremolen </div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Member 20 -->
+                   <div class="profile-card">
+            <img src="image/Hon Kaycee Osamwonyi (PDP) – Uhunmwonde.png" alt="member" class="profile-image">
+            <div class="profile-name">HON.Kaycee Osamwonyi </div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>
+
+            <!-- Member 21 -->
+                    <div class="profile-card">
+            <img src="image/hon maria.png" alt="member" class="profile-image">
+            <div class="profile-name">HON.Edeko,maria omozele </div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>
+
+            <!-- Member 22 -->
+                   <div class="profile-card">
+            <img src="image/Hon. Akokhia, Abdulganiyu.png" alt="member" class="profile-image">
+            <div class="profile-name">HON.Akokhia Abdulganiyu </div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>
+            <!-- Member 23 -->
+        <div class="profile-card">
+            <img src="image/Hon. Asonwere, Nicholas Friday.png" alt="member" class="profile-image">
+            <div class="profile-name">HON.Asonwere, Nicholas friday </div>
+            <div class="profile-title">member</div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Members</a></li>
+                    
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
